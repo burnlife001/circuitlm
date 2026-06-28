@@ -193,7 +193,7 @@ async def list_models():
     List available models for circuit generation
     """
     return {
-        "models": ["deepseek", "gpt", "gemini"],
+        "models": ["deepseek", "pro"],
         "default": "deepseek",
         "description": "Available model IDs for circuit generation"
     }

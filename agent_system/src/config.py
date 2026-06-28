@@ -8,8 +8,9 @@ class Config:
     # API Keys
     OPEN_ROUTER_API_KEY = os.getenv("OPEN_ROUTER_API_KEY")
     REPLICATE_API_KEY = os.getenv("REPLICATE_API_KEY")
-    
-    # Provider toggle: "openrouter" or "replicate"
+    DEEPSEEK_API_KEY = os.getenv("DEEPSEEK_API_KEY")
+
+    # Provider toggle: "openrouter", "replicate" or "deepseek" (official API)
     LLM_PROVIDER = os.getenv("LLM_PROVIDER", "openrouter").lower()
 
     # ChromaDB Configuration
@@ -31,7 +32,8 @@ class Config:
         "gemini": "google/gemini-2.5-flash",
         "gpt": "openai/gpt-5-mini",
         "llama": "meta-llama/llama-3.3-70b-instruct",
-        "claude": "anthropic/claude-sonnet-4.5:floor"
+        "claude": "anthropic/claude-sonnet-4.5:floor",
+        "nemotron": "nvidia/nemotron-3-ultra-550b-a55b:free"
     }
 
     # Replicate model identifiers (same short keys)
@@ -44,6 +46,23 @@ class Config:
         "gpt": "openai/gpt-5-mini",
         "llama": "meta/meta-llama-3-70b-instruct",
         "claude": "anthropic/claude-4.5-sonnet"
+    }
+
+    # DeepSeek official API model identifiers (https://api.deepseek.com, OpenAI-compatible)
+    # Official models (GET /models): deepseek-v4-flash, deepseek-v4-pro.
+    # Every short key maps to an official DeepSeek model so any UI selection works
+    # while LLM_PROVIDER="deepseek".
+    DEEPSEEK_MODELS = {
+        "deepseek": "deepseek-v4-flash",
+        "flash": "deepseek-v4-flash",
+        "pro": "deepseek-v4-pro",
+        "qwen": "deepseek-v4-flash",
+        "grok": "deepseek-v4-flash",
+        "gemini": "deepseek-v4-flash",
+        "gpt": "deepseek-v4-flash",
+        "llama": "deepseek-v4-flash",
+        "claude": "deepseek-v4-pro",
+        "nemotron": "deepseek-v4-flash"
     }
 
     DEFAULT_LLM = "gpt"

@@ -57,8 +57,10 @@ class CircuitGenerator:
         self.llm = LLMClient()
         self.store = ComponentStore()
         self.embeddings = EmbeddingManager()
-        self._models = (Config.REPLICATE_MODELS if Config.LLM_PROVIDER == "replicate"
-                        else Config.LLM_MODELS)
+        self._models = {
+            "replicate": Config.REPLICATE_MODELS,
+            "deepseek": Config.DEEPSEEK_MODELS,
+        }.get(Config.LLM_PROVIDER, Config.LLM_MODELS)
         self.model_id = self._models[model_id]
 
     def _find_unmatched_components(self, component_names):

@@ -7,7 +7,7 @@ from src.config import Config
 
 class LLMClient:
     def __init__(self, api_key: Optional[str] = None):
-        self.provider = Config.LLM_PROVIDER  # "openrouter" or "replicate"
+        self.provider = Config.LLM_PROVIDER  # "openrouter", "replicate" or "deepseek"
 
         if self.provider == "replicate":
             # Set the env var that the replicate SDK reads automatically
@@ -16,6 +16,10 @@ class LLMClient:
             )
             import replicate as _replicate  # lazy import
             self._replicate = _replicate
+        elif self.provider == "deepseek":
+            # DeepSeek official API — OpenAI-compatible chat completions endpoint
+            self.api_key = api_key or Config.DEEPSEEK_API_KEY
+            self.base_url = "https://api.deepseek.com/chat/completions"
         else:
             self.api_key = api_key or Config.OPEN_ROUTER_API_KEY
             self.base_url = "https://openrouter.ai/api/v1/chat/completions"
@@ -55,6 +59,10 @@ class LLMClient:
         if system_prompt:
             messages.append({"role": "system", "content": system_prompt})
         messages.append({"role": "user", "content": prompt})
+
+        # DeepSeek official API caps max_tokens at 8192; clamp to stay within limits.
+        if self.provider == "deepseek":
+            max_tokens = min(max_tokens, 8192)
 
         payload = {
             "model": model_name,
